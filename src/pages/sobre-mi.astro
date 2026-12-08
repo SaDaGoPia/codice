@@ -1,0 +1,17 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const pagina = await getEntry('paginas', 'sobre-mi');
+if (!pagina) throw new Error('Falta src/content/paginas/sobre-mi.md');
+const { Content } = await render(pagina);
+---
+
+<Base titulo={pagina.data.titulo}>
+  <article class="escrito">
+    <h1 class="titulo-seccion">{pagina.data.titulo}</h1>
+    <div class="cuerpo">
+      <Content />
+    </div>
+  </article>
+</Base>

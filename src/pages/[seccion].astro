@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ListaEscritos from '../components/ListaEscritos.astro';
+import { publicados, TIPOS, type Tipo } from '../lib/escritos';
+
+export function getStaticPaths() {
+  return (Object.keys(TIPOS) as Tipo[]).map((tipo) => ({
+    params: { seccion: TIPOS[tipo].ruta },
+    props: { tipo },
+  }));
+}
+
+interface Props {
+  tipo: Tipo;
+}
+
+const { tipo } = Astro.props;
+const escritos = publicados(await getCollection('escritos')).filter((e) => e.data.tipo === tipo);
+---
+
+<Base titulo={TIPOS[tipo].plural}>
+  <h1 class="titulo-seccion">{TIPOS[tipo].plural}</h1>
+  {escritos.length > 0 ? <ListaEscritos escritos={escritos} /> : <p class="vacio">Aún no hay nada aquí.</p>}
+</Base>

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { publicados, agruparEtiquetas } from '../../lib/escritos';
+
+const grupos = agruparEtiquetas(publicados(await getCollection('escritos')));
+---
+
+<Base titulo="Etiquetas">
+  <h1 class="titulo-seccion">Etiquetas</h1>
+  {
+    grupos.length > 0 ? (
+      <ul class="etiquetas etiquetas--indice">
+        {grupos.map((g) => (
+          <li>
+            <a href={`/etiquetas/${g.slug}/`}>{g.nombre}</a> <small>({g.escritos.length})</small>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="vacio">Aún no hay etiquetas.</p>
+    )
+  }
+</Base>

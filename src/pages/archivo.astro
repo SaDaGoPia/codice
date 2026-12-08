@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ListaEscritos from '../components/ListaEscritos.astro';
+import { publicados, agruparPorAnio } from '../lib/escritos';
+
+const grupos = agruparPorAnio(publicados(await getCollection('escritos')));
+---
+
+<Base titulo="Archivo">
+  <h1 class="titulo-seccion">Archivo</h1>
+  {
+    grupos.length > 0 ? (
+      grupos.map((g) => (
+        <section aria-labelledby={`anio-${g.anio}`}>
+          <h2 class="anio" id={`anio-${g.anio}`}>{g.anio}</h2>
+          <ListaEscritos escritos={g.escritos} mostrarTipo />
+        </section>
+      ))
+    ) : (
+      <p class="vacio">Todavía no hay escritos publicados.</p>
+    )
+  }
+  <p class="vacio" style="margin-top: 3rem"><a href="/etiquetas/">Ver por etiquetas</a></p>
+</Base>

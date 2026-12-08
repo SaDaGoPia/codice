@@ -1,0 +1,24 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ListaEscritos from '../../components/ListaEscritos.astro';
+import { publicados, agruparEtiquetas } from '../../lib/escritos';
+
+export async function getStaticPaths() {
+  const grupos = agruparEtiquetas(publicados(await getCollection('escritos')));
+  return grupos.map((g) => ({ params: { etiqueta: g.slug }, props: { nombre: g.nombre, escritos: g.escritos } }));
+}
+
+interface Props {
+  nombre: string;
+  escritos: CollectionEntry<'escritos'>[];
+}
+
+const { nombre, escritos } = Astro.props;
+---
+
+<Base titulo={`Etiqueta: ${nombre}`}>
+  <p class="subtitulo"><a href="/etiquetas/">Etiquetas</a></p>
+  <h1 class="titulo-seccion">{nombre}</h1>
+  <ListaEscritos escritos={escritos} mostrarTipo />
+</Base>

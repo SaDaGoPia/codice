@@ -1,1 +1,44 @@
-<h1>Códice</h1>
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ListaEscritos from '../components/ListaEscritos.astro';
+import { publicados, extracto, TIPOS, formatearFecha, fechaISO } from '../lib/escritos';
+
+const [ultimo, ...resto] = publicados(await getCollection('escritos'));
+const versos = ultimo ? extracto(ultimo.body ?? '') : [];
+---
+
+<Base>
+  {
+    ultimo ? (
+      <article class="destacado">
+        <p class="etiqueta-tipo">Lo último · {TIPOS[ultimo.data.tipo].singular}</p>
+        <h1>
+          <a href={`/escritos/${ultimo.id}/`}>{ultimo.data.titulo}</a>
+        </h1>
+        <p class="fecha">
+          <time datetime={fechaISO(ultimo.data.fecha)}>{formatearFecha(ultimo.data.fecha, 'larga')}</time>
+        </p>
+        <p class="versos">
+          {versos.map((linea, i) => (
+            <>
+              {i > 0 && <br />}
+              {linea}
+            </>
+          ))}
+        </p>
+        <a class="seguir" href={`/escritos/${ultimo.id}/`}>seguir leyendo →</a>
+      </article>
+    ) : (
+      <p class="vacio">Todavía no hay escritos publicados. El primero está por llegar.</p>
+    )
+  }
+  {
+    resto.length > 0 && (
+      <section aria-labelledby="anteriores">
+        <h2 id="anteriores" class="subtitulo">Anteriores</h2>
+        <ListaEscritos escritos={resto} mostrarTipo />
+      </section>
+    )
+  }
+</Base>
