@@ -1,0 +1,67 @@
+---
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '../styles/global.css';
+import sitio from '../data/sitio.json';
+import { TIPOS } from '../lib/escritos';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const { titulo, descripcion = sitio.descripcion } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · ${sitio.nombre}` : sitio.nombre;
+const ruta = Astro.url.pathname;
+const menu = [
+  ...Object.values(TIPOS).map((t) => ({ href: `/${t.ruta}/`, texto: t.plural })),
+  { href: '/archivo/', texto: 'Archivo' },
+  { href: '/sobre-mi/', texto: 'Sobre mí' },
+];
+const actual = (href: string) => ruta === href || ruta === href.slice(0, -1);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f1a15" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={titulo ?? sitio.nombre} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <link rel="alternate" type="application/rss+xml" title={sitio.nombre} href="/rss.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <a class="marca" href="/">{sitio.nombre}</a>
+      <nav aria-label="Secciones">
+        <ul class="menu">
+          {
+            menu.map((m) => (
+              <li>
+                <a href={m.href} aria-current={actual(m.href) ? 'page' : undefined}>
+                  {m.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="filete" aria-hidden="true"></div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="pie">
+      <p>© {new Date().getFullYear()} {sitio.autor}{' · '}<a href="/rss.xml">RSS</a></p>
+    </footer>
+  </body>
+</html>

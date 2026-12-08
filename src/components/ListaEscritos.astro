@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TIPOS, formatearFecha, fechaISO } from '../lib/escritos';
+
+interface Props {
+  escritos: CollectionEntry<'escritos'>[];
+  mostrarTipo?: boolean;
+}
+
+const { escritos, mostrarTipo = false } = Astro.props;
+---
+
+<ul class="lista">
+  {
+    escritos.map((e) => (
+      <li>
+        <a href={`/escritos/${e.id}/`}>
+          <span class="lista-titulo">{e.data.titulo}</span>
+          <span class="lista-meta">
+            {mostrarTipo && `${TIPOS[e.data.tipo].singular} · `}
+            <time datetime={fechaISO(e.data.fecha)}>{formatearFecha(e.data.fecha, 'corta')}</time>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
