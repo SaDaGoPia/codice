@@ -1,0 +1,79 @@
+# Configuración del editor (Sveltia CMS). Ver DESPLIEGUE.md.
+backend:
+  name: github
+  repo: TU-USUARIO/codice # CAMBIAR: tu-usuario-de-github/nombre-del-repo
+  branch: main
+  base_url: https://sveltia-cms-auth.TU-SUBDOMINIO.workers.dev # CAMBIAR: URL de tu Worker de login
+
+site_url: https://codice.pages.dev # CAMBIAR si Cloudflare te asigna otra dirección
+media_folder: public/imagenes
+public_folder: /imagenes
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: escritos
+    label: Escritos
+    label_singular: Escrito
+    folder: src/content/escritos
+    create: true
+    slug: '{{titulo}}'
+    identifier_field: titulo
+    summary: '{{titulo}} · {{tipo}} · {{fecha}}'
+    sortable_fields: [fecha, titulo, tipo]
+    preview_path: 'escritos/{{slug}}/'
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - name: fecha
+        label: Fecha
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        picker_utc: true
+      - name: tipo
+        label: Tipo
+        widget: select
+        default: poema
+        options:
+          - { label: Poema, value: poema }
+          - { label: Pensamiento, value: pensamiento }
+          - { label: Prosa, value: prosa }
+          - { label: Fragmento, value: fragmento }
+      - name: etiquetas
+        label: Etiquetas
+        widget: list
+        required: false
+        hint: Temas o estados de ánimo, por ejemplo amor, ciudad, insomnio.
+      - name: borrador
+        label: Borrador
+        widget: boolean
+        default: false
+        required: false
+        hint: Si está activado, el texto se guarda pero no aparece en el sitio.
+      - name: body
+        label: Texto
+        widget: markdown
+        hint: Cada salto de línea se respeta como verso. Deja una línea en blanco para separar estrofas o párrafos.
+
+  - name: paginas
+    label: Páginas
+    files:
+      - name: sobre-mi
+        label: Sobre mí
+        file: src/content/paginas/sobre-mi.md
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: body, label: Texto, widget: markdown }
+
+  - name: ajustes
+    label: Ajustes
+    files:
+      - name: sitio
+        label: Ajustes del sitio
+        file: src/data/sitio.json
+        fields:
+          - { name: nombre, label: Nombre del sitio, widget: string }
+          - { name: descripcion, label: Descripción, widget: string }
+          - { name: autor, label: Autor (aparece en el pie), widget: string }
