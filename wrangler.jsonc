@@ -1,0 +1,11 @@
+// Despliegue en Cloudflare Workers como sitio 100 % estático (sin adaptador ni servidor).
+// Con este archivo, Cloudflare publica la carpeta dist/ tal cual y no intenta autoconfigurar el proyecto.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "codice",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

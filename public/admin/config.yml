@@ -5,7 +5,7 @@ backend:
   branch: main
   base_url: https://sveltia-cms-auth.TU-SUBDOMINIO.workers.dev # CAMBIAR: URL de tu Worker de login
 
-site_url: https://codice.pages.dev # CAMBIAR si Cloudflare te asigna otra dirección
+site_url: https://codice.TU-SUBDOMINIO.workers.dev # CAMBIAR: dirección de tu sitio
 media_folder: public/imagenes
 public_folder: /imagenes
 

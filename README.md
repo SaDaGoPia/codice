@@ -2,7 +2,7 @@
 
 **Un cuaderno digital para publicar poemas, pensamientos y prosa propios.** Se escribe desde el navegador (también desde el celular) y se publica solo, sin servidores ni costos: todo funciona en planes gratuitos.
 
-**[Ver el sitio en vivo →](https://codice.pages.dev)**
+**[Ver el sitio en vivo →](https://codice.sgdotdev.workers.dev)**
 
 <p align="center">
   <img src="docs/capturas/portada-claro.png" alt="Portada de Códice en modo claro: el último poema destacado con sus primeros versos y la lista de escritos anteriores" width="68%">
@@ -28,13 +28,13 @@ flowchart LR
   A[Autor en /admin<br/>Sveltia CMS] -- login OAuth --> W[Cloudflare Worker<br/>sveltia-cms-auth]
   W -- token --> A
   A -- commit vía API --> G[(Repo GitHub<br/>Markdown)]
-  G -- push --> P[Cloudflare Pages<br/>build Astro]
+  G -- push --> P[Cloudflare Workers Builds<br/>build Astro]
   P --> S[Sitio estático<br/>lectores]
 ```
 
 1. Los escritos son archivos Markdown en el repositorio, validados con un esquema (Zod) en las *content collections* de Astro. Un texto mal formado hace fallar el build, nunca rompe el sitio publicado.
 2. **Sveltia CMS** es una página estática dentro del sitio que guarda directamente en GitHub. El único componente "de servidor" es un Worker mínimo para el intercambio OAuth.
-3. Cada commit dispara un build en **Cloudflare Pages**, que genera HTML puro.
+3. Cada commit dispara un build en Cloudflare, que genera HTML puro y lo publica como un Worker de solo archivos estáticos (`wrangler.jsonc`), sin adaptador ni servidor.
 
 ### Código público, escritos privados
 
@@ -46,7 +46,7 @@ Este repositorio es la **plantilla**: el código y dos textos de ejemplo. El sit
 |---|---|
 | Generador | [Astro 7](https://astro.build) (estático) + `remark-breaks` |
 | Editor | [Sveltia CMS](https://github.com/sveltia/sveltia-cms) |
-| Hosting | Cloudflare Pages + Cloudflare Workers (plan gratis) |
+| Hosting | Cloudflare Workers con static assets (plan gratis) |
 | Tipos y tests | TypeScript estricto, `astro check`, Vitest |
 | Tipografía | Cormorant Garamond y EB Garamond vía `@fontsource` |
 
@@ -86,4 +86,4 @@ El código se distribuye bajo licencia [MIT](LICENSE). Los textos publicados en 
 
 ### English
 
-**Códice** is a static site for publishing your own poetry and short writing, with an in-browser editor that works on mobile. It's built with Astro, Sveltia CMS and Cloudflare Pages/Workers, entirely on free tiers. Poems keep their line breaks, drafts stay unpublished, and the "printed book" theme has an automatic sepia dark mode. This public repo is the template; the author's live site builds from a private copy that holds the actual writing, and code updates flow one way, from public to private. See [DESPLIEGUE.md](DESPLIEGUE.md) (Spanish) to deploy your own.
+**Códice** is a static site for publishing your own poetry and short writing, with an in-browser editor that works on mobile. It's built with Astro, Sveltia CMS and Cloudflare Workers, entirely on free tiers. Poems keep their line breaks, drafts stay unpublished, and the "printed book" theme has an automatic sepia dark mode. This public repo is the template; the author's live site builds from a private copy that holds the actual writing, and code updates flow one way, from public to private. See [DESPLIEGUE.md](DESPLIEGUE.md) (Spanish) to deploy your own.
