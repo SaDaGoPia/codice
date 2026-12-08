@@ -19,8 +19,6 @@ Necesitas tu cuenta de GitHub y una cuenta gratis de Cloudflare (https://dash.cl
 4. En una terminal, dentro de la carpeta `Códice`, ejecuta (cambia `TU-USUARIO`):
 
    ```bash
-   git checkout main
-   git merge sitio-inicial
    git remote add origin https://github.com/TU-USUARIO/codice.git
    git push -u origin main
    ```
