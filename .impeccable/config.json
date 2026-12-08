@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/1398-1796709344/content/estilo-visual.html"
+        ],
+        "createdAt": "2026-12-08T06:09:12.915Z",
+        "reason": "Claude: throwaway brainstorm mockups (gitignored, choice already made); real site will use >=11px labels"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/1398-1796709344/content/inicio.html"
+        ],
+        "createdAt": "2026-12-08T06:09:13.165Z",
+        "reason": "Claude: throwaway brainstorm mockups (gitignored, choice already made); real site will use >=11px labels"
+      }
+    ]
+  }
+}
